@@ -99,6 +99,10 @@
   flex: 1;
 }
 
+.public-page {
+  padding: 28px 0 40px;
+}
+
 .public-footer {
   border-top: 1px solid var(--border-color);
   background: var(--card-bg);

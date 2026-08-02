@@ -62,6 +62,37 @@
   flex-shrink: 0;
 }
 
+.manager-today-summary {
+  margin: -2px 0 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.manager-today-summary strong {
+  font-size: 16px;
+  color: var(--text-color);
+}
+
+.manager-today-off-count {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Cancelled and rejected slots stay visible but must not read as booked. */
+.manager-today-row.called-off {
+  opacity: 0.65;
+}
+
+.manager-today-row.called-off strong,
+.manager-today-row.called-off .manager-today-time {
+  text-decoration: line-through;
+}
+
+.manager-today-row.called-off .manager-today-time {
+  color: var(--text-muted);
+  background: var(--bg-muted);
+}
+
 .manager-venue-row,
 .manager-vacation-row {
   display: flex;

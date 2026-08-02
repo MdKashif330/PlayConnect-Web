@@ -25,6 +25,20 @@ import EmptyState from "../../components/common/EmptyState";
 import StatusBadge from "../../components/common/StatusBadge";
 import "./ManagerDashboard.css";
 
+/** Statuses that mean the slot is no longer being played. */
+const CALLED_OFF = ["CANCELLED", "REJECTED"];
+
+const TodayRow = ({ booking, calledOff }) => (
+  <div className={`manager-today-row ${calledOff ? "called-off" : ""}`}>
+    <span className="manager-today-time">{booking.displaySlot}</span>
+    <div>
+      <strong>{booking.court?.name}</strong>
+      <p className="muted">{booking.user?.name || "Customer"}</p>
+    </div>
+    <StatusBadge status={booking.status} />
+  </div>
+);
+
 const ManagerDashboard = () => {
   const { user } = useAuth();
 
@@ -77,6 +91,11 @@ const ManagerDashboard = () => {
   const revenueToday = todayBookings
     .filter((b) => b.status === "CONFIRMED")
     .reduce((sum, b) => sum + (b.totalPrice || 0), 0);
+
+  // The API returns every booking for the date, cancellations included, so
+  // split them out rather than letting them inflate today's schedule.
+  const todayOn = todayBookings.filter((b) => !CALLED_OFF.includes(b.status));
+  const todayOff = todayBookings.filter((b) => CALLED_OFF.includes(b.status));
 
   const upcomingVacations = vacations
     .filter((v) => new Date(v.endDate) >= new Date())
@@ -210,18 +229,26 @@ const ManagerDashboard = () => {
               <span className="muted">{formatDate(new Date())}</span>
             </div>
             {todayBookings.length ? (
-              <div className="manager-today-list">
-                {todayBookings.slice(0, 6).map((b) => (
-                  <div className="manager-today-row" key={b._id}>
-                    <span className="manager-today-time">{b.displaySlot}</span>
-                    <div>
-                      <strong>{b.court?.name}</strong>
-                      <p className="muted">{b.user?.name || "Customer"}</p>
-                    </div>
-                    <StatusBadge status={b.status} />
-                  </div>
-                ))}
-              </div>
+              <>
+                <p className="manager-today-summary">
+                  <strong>{todayOn.length}</strong> booking
+                  {todayOn.length === 1 ? "" : "s"} on
+                  {todayOff.length > 0 && (
+                    <span className="manager-today-off-count">
+                      {" "}
+                      · {todayOff.length} cancelled
+                    </span>
+                  )}
+                </p>
+                <div className="manager-today-list">
+                  {todayOn.slice(0, 6).map((b) => (
+                    <TodayRow key={b._id} booking={b} />
+                  ))}
+                  {todayOff.slice(0, 3).map((b) => (
+                    <TodayRow key={b._id} booking={b} calledOff />
+                  ))}
+                </div>
+              </>
             ) : (
               <p className="muted">No bookings scheduled for today.</p>
             )}

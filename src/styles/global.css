@@ -76,7 +76,15 @@ body.dark {
   --info-soft: #17303d;
 }
 
-/* The portal accent swaps per role: green for players, blue for managers. */
+/* The portal accent swaps per role: green for players, blue for managers.
+   The base values keep screens that sit outside a role layout (login,
+   register, OTP) from rendering with an unresolved accent. */
+body {
+  --role: var(--primary);
+  --role-hover: var(--primary-hover);
+  --role-soft: var(--primary-soft);
+}
+
 body.role-user {
   --role: var(--accent);
   --role-hover: var(--accent-hover);
@@ -172,6 +180,8 @@ textarea:focus {
 }
 
 .page-content {
+  max-width: 1400px;
+  margin: 0 auto;
   padding: 80px 20px 20px 20px;
 }
 

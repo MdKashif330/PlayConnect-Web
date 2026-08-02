@@ -16,6 +16,7 @@ import ToastHost from "./components/common/ToastHost";
 import Loader from "./components/common/Loader";
 
 import PublicLayout from "./layouts/PublicLayout";
+import PublicPage from "./layouts/PublicPage";
 import PortalLayout from "./layouts/PortalLayout";
 import AdminLayout from "./layouts/AdminLayout";
 
@@ -114,12 +115,14 @@ const PublicRoutes = () => (
   <Routes>
     <Route element={<PublicLayout />}>
       <Route index element={<Landing />} />
-      <Route path="/venues" element={<VenueList />} />
-      <Route path="/venues/:venueId" element={<VenueDetail />} />
-      <Route path="/events" element={<EventList />} />
-      <Route path="/events/:eventId" element={<EventDetail />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/faqs" element={<Faqs />} />
+      <Route element={<PublicPage />}>
+        <Route path="/venues" element={<VenueList />} />
+        <Route path="/venues/:venueId" element={<VenueDetail />} />
+        <Route path="/events" element={<EventList />} />
+        <Route path="/events/:eventId" element={<EventDetail />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/faqs" element={<Faqs />} />
+      </Route>
     </Route>
 
     <Route
