@@ -123,7 +123,7 @@ const EventForm = () => {
   if (loading) return <Loader full label="Loading..." />;
 
   return (
-    <div>
+    <div className="form-page">
       <button
         type="button"
         className="btn btn-ghost btn-sm"
@@ -139,7 +139,7 @@ const EventForm = () => {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="stack" style={{ maxWidth: 780 }}>
+      <form onSubmit={handleSubmit} className="stack">
         <section className="card card-pad">
           <div className="form-grid">
             <div className="field">

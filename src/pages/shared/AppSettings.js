@@ -19,7 +19,7 @@ const AppSettings = () => {
   } = useTheme();
 
   return (
-    <div style={{ maxWidth: 640 }}>
+    <div className="form-page-sm">
       <div className="page-head">
         <div>
           <h1>Settings</h1>

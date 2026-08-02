@@ -37,7 +37,7 @@ const ChangePassword = () => {
   };
 
   return (
-    <div style={{ maxWidth: 520 }}>
+    <div className="form-page-sm">
       <button
         type="button"
         className="btn btn-ghost btn-sm"

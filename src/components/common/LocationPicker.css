@@ -1,0 +1,104 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.picker-search {
+  display: flex;
+  gap: 8px;
+}
+
+.picker-search .search-bar {
+  flex: 1;
+  background: var(--card-alt);
+}
+
+.picker-results {
+  list-style: none;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.picker-results li + li {
+  border-top: 1px solid var(--border-color);
+}
+
+.picker-results button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.picker-results button:hover {
+  background: var(--bg-muted);
+}
+
+.picker-results svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--role);
+}
+
+.picker-map {
+  height: 340px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  z-index: 0;
+}
+
+.picker-selection {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--role-soft);
+}
+
+.picker-selection svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--role);
+}
+
+.picker-selection strong {
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.picker-selection p {
+  margin-top: 3px;
+  font-size: 12.5px;
+}
+
+/* Leaflet's own controls need to sit under the modal chrome. */
+.picker-map .leaflet-top,
+.picker-map .leaflet-bottom {
+  z-index: 400;
+}
+
+@media (max-width: 640px) {
+  .picker-search {
+    flex-wrap: wrap;
+  }
+
+  .picker-search .search-bar {
+    flex-basis: 100%;
+  }
+
+  .picker-map {
+    height: 260px;
+  }
+}

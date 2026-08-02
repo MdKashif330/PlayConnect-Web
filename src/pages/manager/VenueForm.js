@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { FiArrowLeft, FiMapPin } from "react-icons/fi";
+import { FiArrowLeft, FiMap, FiMapPin } from "react-icons/fi";
 import { managerAPI } from "../../services/api";
 import { useToast } from "../../contexts/ToastContext";
 import ImageUploader from "../../components/common/ImageUploader";
+import LocationPicker from "../../components/common/LocationPicker";
 import Loader from "../../components/common/Loader";
 
 const FACILITIES = [
@@ -40,6 +41,7 @@ const VenueForm = () => {
   const [loading, setLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
   const [locating, setLocating] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   useEffect(() => {
     if (!isEdit) return;
@@ -84,6 +86,18 @@ const VenueForm = () => {
     );
   };
 
+  const applyPickedLocation = ({ latitude, longitude, address }) => {
+    setForm((f) => ({
+      ...f,
+      latitude: latitude.toFixed(6),
+      longitude: longitude.toFixed(6),
+      // Keep a manually typed address; only fill it when it is still blank.
+      address: f.address.trim() || address || "",
+    }));
+    setPickerOpen(false);
+    toast.success("Location set from the map.");
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim()) {
@@ -124,8 +138,10 @@ const VenueForm = () => {
 
   if (loading) return <Loader full label="Loading venue..." />;
 
+  const hasCoords = form.latitude !== "" && form.longitude !== "";
+
   return (
-    <div>
+    <div className="form-page">
       <button
         type="button"
         className="btn btn-ghost btn-sm"
@@ -144,7 +160,7 @@ const VenueForm = () => {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="stack" style={{ maxWidth: 780 }}>
+      <form onSubmit={handleSubmit} className="stack">
         <section className="card card-pad">
           <div className="form-grid">
             <div className="field">
@@ -177,6 +193,37 @@ const VenueForm = () => {
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
                 placeholder="Street, area, city"
               />
+              <span className="field-hint">
+                This is the address players see in the venue list.
+              </span>
+            </div>
+
+            <div className="field">
+              <label>Map location</label>
+              <div className="row wrap">
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setPickerOpen(true)}
+                >
+                  <FiMap />{" "}
+                  {hasCoords ? "Change location on map" : "Pick location on map"}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={useMyLocation}
+                  disabled={locating}
+                >
+                  <FiMapPin />{" "}
+                  {locating ? "Locating..." : "Use my current location"}
+                </button>
+              </div>
+              <span className="field-hint">
+                {hasCoords
+                  ? `Pinned at ${form.latitude}, ${form.longitude}.`
+                  : "Search for the ground on the map — coordinates power the \u201Cvenues near me\u201D search for players."}
+              </span>
             </div>
 
             <div className="form-grid form-grid-2">
@@ -203,19 +250,6 @@ const VenueForm = () => {
                 />
               </div>
             </div>
-
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              style={{ alignSelf: "flex-start" }}
-              onClick={useMyLocation}
-              disabled={locating}
-            >
-              <FiMapPin /> {locating ? "Locating..." : "Use my current location"}
-            </button>
-            <span className="field-hint">
-              Coordinates power the &quot;venues near me&quot; search for players.
-            </span>
           </div>
         </section>
 
@@ -268,6 +302,17 @@ const VenueForm = () => {
           </button>
         </div>
       </form>
+
+      <LocationPicker
+        open={pickerOpen}
+        initial={{
+          latitude: form.latitude,
+          longitude: form.longitude,
+          address: form.address,
+        }}
+        onClose={() => setPickerOpen(false)}
+        onConfirm={applyPickedLocation}
+      />
     </div>
   );
 };

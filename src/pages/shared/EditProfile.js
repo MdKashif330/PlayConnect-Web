@@ -74,7 +74,7 @@ const EditProfile = () => {
   const avatar = user?.profileImage ? getImageUrl(user.profileImage) : null;
 
   return (
-    <div style={{ maxWidth: 640 }}>
+    <div className="form-page-sm">
       <button
         type="button"
         className="btn btn-ghost btn-sm"
