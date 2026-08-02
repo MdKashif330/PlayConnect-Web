@@ -1,0 +1,345 @@
+/* ---------- Step indicator ---------- */
+
+.wizard-steps {
+  display: flex;
+  list-style: none;
+  gap: 6px;
+  margin-bottom: 24px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+.wizard-step {
+  flex: 1;
+  min-width: 120px;
+}
+
+.wizard-step button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wizard-step button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.wizard-step-dot {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.wizard-step.done .wizard-step-dot {
+  background: var(--role);
+  color: #fff;
+}
+
+.wizard-step.current button {
+  background: var(--role-soft);
+  color: var(--role);
+}
+
+.wizard-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--role-soft);
+  color: var(--role);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+/* ---------- Pickers ---------- */
+
+.picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.picker-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  text-align: left;
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.picker-row:hover {
+  border-color: var(--role);
+  background: var(--card-bg);
+}
+
+.picker-row.active {
+  border-color: var(--role);
+  background: var(--role-soft);
+}
+
+.picker-media {
+  width: 58px;
+  height: 58px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.picker-media img,
+.picker-media .media-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+}
+
+.picker-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.picker-body strong {
+  font-size: 15px;
+}
+
+.picker-body .muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.picker-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--role);
+  white-space: nowrap;
+}
+
+.picker-price small {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ---------- Slots ---------- */
+
+.slot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.slot-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid var(--border-color);
+}
+
+.dot-free {
+  background: var(--card-bg);
+}
+.dot-selected {
+  background: var(--role);
+  border-color: var(--role);
+}
+.dot-past {
+  background: var(--bg-muted);
+}
+.dot-booked {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+.slot-hint {
+  margin: 14px 0;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+.slot:hover:not(:disabled) {
+  border-color: var(--role);
+  background: var(--role-soft);
+}
+
+.slot-time {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.slot-note {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.slot.selected {
+  background: var(--role);
+  border-color: var(--role);
+  color: #fff;
+}
+
+.slot.selected .slot-note {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.slot.past {
+  background: var(--bg-muted);
+  color: var(--text-muted);
+}
+
+.slot.past .slot-time {
+  text-decoration: line-through;
+}
+
+.slot.booked {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.slot.booked .slot-time {
+  text-decoration: line-through;
+}
+
+.slot.booked .slot-note {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.slot-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-color: var(--role);
+}
+
+.slot-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.slot-summary-total {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--role);
+}
+
+/* ---------- Confirm ---------- */
+
+.confirm-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.confirm-heading {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.confirm-summary {
+  position: sticky;
+  top: 84px;
+}
+
+.confirm-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.confirm-total strong {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--role);
+}
+
+@media (max-width: 900px) {
+  .confirm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .confirm-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .wizard-step-label {
+    display: none;
+  }
+
+  .wizard-step {
+    min-width: 0;
+  }
+
+  .wizard-step button {
+    justify-content: center;
+  }
+
+  .slot-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+}

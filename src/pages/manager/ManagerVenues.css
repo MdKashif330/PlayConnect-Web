@@ -1,0 +1,43 @@
+.mgr-venue {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--text-color);
+}
+
+.mgr-venue-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.mgr-venue-media img,
+.mgr-venue-empty {
+  width: 100%;
+  height: 100%;
+}
+
+.mgr-venue-flag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.mgr-venue-body {
+  padding: 14px 16px 16px;
+}
+
+.mgr-venue-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mgr-venue-body .muted {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.mgr-venue:hover h3 {
+  color: var(--role);
+}

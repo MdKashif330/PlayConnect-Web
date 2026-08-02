@@ -1,0 +1,26 @@
+.venue-list-page {
+  padding-top: 4px;
+}
+
+.venue-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.venue-search {
+  background: var(--card-alt);
+}
+
+.venue-location-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.venue-location-row select {
+  padding: 7px 10px;
+  font-size: 13px;
+}

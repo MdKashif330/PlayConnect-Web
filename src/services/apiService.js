@@ -1,55 +1,87 @@
 import axios from "axios";
+import { API_URL, TOKEN_KEY } from "../config";
 
-const API_BASE_URL = "http://10.26.142.68:5000";
+const client = axios.create({ baseURL: API_URL });
+
+const authHeader = (token) => {
+  const bearer = token || localStorage.getItem(TOKEN_KEY);
+  return bearer ? { Authorization: `Bearer ${bearer}` } : {};
+};
+
+// Callers read `error.message`, so collapse axios/network failures into the
+// same `{ message }` shape the backend already returns.
+const normalize = (error) => {
+  const data = error.response?.data;
+  if (data && typeof data === "object") {
+    return Object.assign(new Error(data.message || "Request failed"), data);
+  }
+  if (error.response?.status) {
+    return new Error(`Request failed (${error.response.status})`);
+  }
+  return new Error(
+    error.message === "Network Error"
+      ? "Cannot reach the server. Check your connection."
+      : error.message || "Request failed",
+  );
+};
 
 const apiService = {
-  get: async (endpoint, token = null) => {
+  get: async (endpoint, token = null, params = undefined) => {
     try {
-      const headers = token ? { Authorization: `Bearer ${token}` } : {};
-      const response = await axios.get(`${API_BASE_URL}${endpoint}`, {
-        headers,
+      const response = await client.get(endpoint, {
+        headers: authHeader(token),
+        params,
       });
       return response.data;
     } catch (error) {
-      throw error.response?.data || error;
+      throw normalize(error);
     }
   },
 
   post: async (endpoint, data, token = null) => {
     try {
-      const headers = { "Content-Type": "application/json" };
-      if (token) headers["Authorization"] = `Bearer ${token}`;
-      const response = await axios.post(`${API_BASE_URL}${endpoint}`, data, {
-        headers,
+      const response = await client.post(endpoint, data, {
+        headers: { "Content-Type": "application/json", ...authHeader(token) },
       });
       return response.data;
     } catch (error) {
-      throw error.response?.data || error;
+      throw normalize(error);
     }
   },
 
   put: async (endpoint, data, token = null) => {
     try {
-      const headers = { "Content-Type": "application/json" };
-      if (token) headers["Authorization"] = `Bearer ${token}`;
-      const response = await axios.put(`${API_BASE_URL}${endpoint}`, data, {
-        headers,
+      const response = await client.put(endpoint, data, {
+        headers: { "Content-Type": "application/json", ...authHeader(token) },
       });
       return response.data;
     } catch (error) {
-      throw error.response?.data || error;
+      throw normalize(error);
     }
   },
 
   delete: async (endpoint, token = null) => {
     try {
-      const headers = token ? { Authorization: `Bearer ${token}` } : {};
-      const response = await axios.delete(`${API_BASE_URL}${endpoint}`, {
-        headers,
+      const response = await client.delete(endpoint, {
+        headers: authHeader(token),
       });
       return response.data;
     } catch (error) {
-      throw error.response?.data || error;
+      throw normalize(error);
+    }
+  },
+
+  upload: async (endpoint, formData, token = null, method = "post") => {
+    try {
+      const response = await client.request({
+        url: endpoint,
+        method,
+        data: formData,
+        headers: authHeader(token),
+      });
+      return response.data;
+    } catch (error) {
+      throw normalize(error);
     }
   },
 };

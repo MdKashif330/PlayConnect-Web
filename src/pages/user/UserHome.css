@@ -1,0 +1,66 @@
+.user-home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 26px 28px;
+  margin-bottom: 24px;
+  background: linear-gradient(120deg, var(--role-soft), var(--card-bg) 70%);
+}
+
+.user-home-greeting {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.user-home-hero h1 {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 2px 0 6px;
+}
+
+.user-home-hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.user-home-section {
+  margin-top: 30px;
+}
+
+.user-home-section .section-title h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.user-home-section .section-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.user-home-alert a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .user-home-hero {
+    padding: 20px;
+  }
+
+  .user-home-hero-actions {
+    width: 100%;
+  }
+
+  .user-home-hero-actions .btn {
+    flex: 1;
+  }
+}

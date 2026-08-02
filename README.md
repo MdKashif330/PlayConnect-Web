@@ -1,70 +1,71 @@
-# Getting Started with Create React App
+# PlayConnect Web
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The browser version of PlayConnect. It talks to the same Express/MongoDB
+backend as the React Native app, so accounts, venues, bookings, events and
+refunds are shared between the two.
 
-## Available Scripts
+One site serves three audiences and picks the right one from the signed-in
+account's role:
 
-In the project directory, you can run:
+| Role                 | Lands on   | Can do                                                                                        |
+| -------------------- | ---------- | --------------------------------------------------------------------------------------------- |
+| Visitor (signed out) | `/`        | Browse venues and events, read About/FAQs, sign up or log in                                    |
+| Player               | `/`        | Book courts, submit payment proof, manage bookings, favourites, refunds, events, AI assistant   |
+| Venue manager        | `/manager` | Venues and courts, booking pipeline, payment verification, vacations, events, refund review     |
+| Admin                | `/admin`   | Review every player, manager and venue, promote players to managers, delete accounts           |
 
-### `npm start`
+There is a single login screen. Entering admin credentials opens the admin
+console; everyone else goes to their own portal.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Running it
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The backend must be running first:
 
-### `npm test`
+```bash
+cd ../backend
+npm install
+node server.js        # http://localhost:5000
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Then start the web app:
 
-### `npm run build`
+```bash
+npm install
+npm start             # http://localhost:3000
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Pointing at the API
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+By default the app calls port 5000 on whatever host is serving the page, so
+`localhost:3000` talks to `localhost:5000` and `192.168.0.x:3000` talks to
+`192.168.0.x:5000`. To override it, create a `.env` file:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+REACT_APP_API_URL=http://192.168.0.119:5000
+```
 
-### `npm run eject`
+## Accounts
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Registration is self-service: pick "Player" or "Venue manager", enter the
+6-digit code emailed to you, and the account is active. Admins no longer
+approve signups — the admin console is for oversight and cleanup only.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Other scripts
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm test              # routing and page render tests
+npm run build         # production bundle in build/
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Layout of `src`
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+components/    admin/ (console chrome), cards/, common/ (Loader, Modal, ...)
+contexts/      Auth, Theme, Toast, Admin
+layouts/       PublicLayout, PortalLayout (player + manager), AdminLayout
+pages/         admin/ auth/ booking/ events/ manager/ public/ shared/ user/ venues/
+services/      apiService.js (axios wrapper), api.js (endpoint map)
+styles/        global.css (theme tokens), portal.css (shared components)
+utils/         format.js, slots.js, account.js
+config.js      API base URL, storage keys, image URL helper
+```

@@ -1,0 +1,63 @@
+.refund-card {
+  display: flex;
+  gap: 20px;
+  padding: 18px;
+  flex-wrap: wrap;
+}
+
+.refund-card-main {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.refund-card-main strong {
+  font-size: 15px;
+}
+
+.refund-card-reason {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.refund-card-account {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--card-alt);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.refund-card-response {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--info-soft);
+  color: var(--info);
+  font-size: 12.5px;
+}
+
+.refund-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.refund-card-amount {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--role);
+}
+
+@media (max-width: 640px) {
+  .refund-card-side {
+    width: 100%;
+    align-items: stretch;
+  }
+}

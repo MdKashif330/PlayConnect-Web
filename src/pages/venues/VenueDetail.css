@@ -1,0 +1,222 @@
+.venue-detail-back {
+  margin-bottom: 14px;
+}
+
+.venue-detail-gallery {
+  margin-bottom: 24px;
+}
+
+.venue-detail-main {
+  aspect-ratio: 21 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.venue-detail-main img,
+.venue-detail-empty {
+  width: 100%;
+  height: 100%;
+}
+
+.venue-detail-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.venue-detail-thumbs button {
+  width: 84px;
+  height: 60px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: none;
+}
+
+.venue-detail-thumbs button.active {
+  border-color: var(--role);
+}
+
+.venue-detail-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.venue-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.venue-detail-name {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.venue-detail-address {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.venue-detail-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.venue-detail-subhead {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.venue-facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.venue-facility {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--role-soft);
+  color: var(--role);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fav-on {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ---------- Court rows ---------- */
+
+.court-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+}
+
+.court-row-media {
+  width: 92px;
+  height: 72px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.court-row-media img,
+.court-row-empty {
+  width: 100%;
+  height: 100%;
+}
+
+.court-row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.court-row-body h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.court-row-methods {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.court-row-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.court-row-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--role);
+  white-space: nowrap;
+}
+
+.court-row-price small {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ---------- Aside ---------- */
+
+.venue-detail-aside {
+  position: sticky;
+  top: 84px;
+}
+
+.venue-detail-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.venue-detail-points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.venue-detail-points svg {
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .venue-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .venue-detail-aside {
+    position: static;
+  }
+
+  .venue-detail-main {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 560px) {
+  .court-row {
+    flex-wrap: wrap;
+  }
+
+  .court-row-action {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

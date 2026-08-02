@@ -1,0 +1,36 @@
+.mgr-event {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+}
+
+.mgr-event-body {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mgr-event-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mgr-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.mgr-event-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}

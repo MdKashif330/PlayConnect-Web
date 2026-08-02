@@ -1,0 +1,104 @@
+.manager-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.manager-alerts a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.manager-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.manager-dashboard-grid .section-title h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.manager-today-list,
+.manager-venue-list,
+.manager-vacation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.manager-today-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.manager-today-row:last-child {
+  border-bottom: none;
+}
+
+.manager-today-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.manager-today-row strong {
+  font-size: 14px;
+}
+
+.manager-today-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--role);
+  background: var(--role-soft);
+  padding: 5px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.manager-venue-row,
+.manager-vacation-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+.manager-venue-row:last-child,
+.manager-vacation-row:last-child {
+  border-bottom: none;
+}
+
+.manager-venue-row svg,
+.manager-vacation-row svg {
+  color: var(--role);
+  flex-shrink: 0;
+}
+
+.manager-venue-row strong,
+.manager-vacation-row strong {
+  font-size: 14px;
+}
+
+.manager-venue-row:hover strong {
+  color: var(--role);
+}
+
+.link-role {
+  color: var(--role);
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .manager-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
