@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiHeart, FiImage, FiMapPin } from "react-icons/fi";
 import { getImageUrl } from "../../config";
@@ -6,14 +6,23 @@ import { money } from "../../utils/format";
 import "./VenueCard.css";
 
 const VenueCard = ({ venue, to, favorite, onToggleFavorite }) => {
-  const image = venue.images?.[0] ? getImageUrl(venue.images[0]) : null;
+  // Uploads that went missing from the server should fall back to the
+  // placeholder instead of leaving a broken image frame in the grid.
+  const [imageFailed, setImageFailed] = useState(false);
+  const source = venue.images?.[0] ? getImageUrl(venue.images[0]) : null;
+  const image = imageFailed ? null : source;
   const address = venue.location?.address || venue.address;
 
   return (
     <div className="venue-card card card-hover">
       <Link to={to || `/venues/${venue._id}`} className="venue-card-media">
         {image ? (
-          <img src={image} alt={venue.name} className="thumb" />
+          <img
+            src={image}
+            alt={venue.name}
+            className="thumb"
+            onError={() => setImageFailed(true)}
+          />
         ) : (
           <div className="media-placeholder venue-card-placeholder">
             <FiImage size={26} />

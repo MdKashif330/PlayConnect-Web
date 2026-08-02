@@ -3,9 +3,11 @@ import { Link } from "react-router-dom";
 import {
   FiArrowRight,
   FiCalendar,
+  FiClock,
   FiCreditCard,
   FiSearch,
   FiShield,
+  FiTarget,
   FiUmbrella,
   FiUsers,
   FiZap,
@@ -16,12 +18,25 @@ import EventCard from "../../components/cards/EventCard";
 import Loader from "../../components/common/Loader";
 import "./Landing.css";
 
-const PLAYER_FEATURES = [
+const STEPS = [
   {
     icon: <FiSearch />,
-    title: "Discover grounds",
-    text: "Search by sport or city and see live pricing for every court.",
+    title: "Discover",
+    text: "Search grounds by sport or area and compare live hourly pricing in your city.",
   },
+  {
+    icon: <FiClock />,
+    title: "Book",
+    text: "Pick your court, choose a time slot and confirm your booking in seconds.",
+  },
+  {
+    icon: <FiTarget />,
+    title: "Play",
+    text: "Show up, enjoy the game and build your sports community on PlayConnect.",
+  },
+];
+
+const PLAYER_FEATURES = [
   {
     icon: <FiCalendar />,
     title: "Book by the hour",
@@ -57,8 +72,15 @@ const MANAGER_FEATURES = [
   },
 ];
 
+/** Trim the featured grid to whole rows of three so it never ends ragged. */
+const fullRows = (list) => {
+  const rows = Math.min(2, Math.floor(list.length / 3));
+  return rows ? list.slice(0, rows * 3) : list;
+};
+
 const Landing = () => {
   const [venues, setVenues] = useState([]);
+  const [venueCount, setVenueCount] = useState(0);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -66,10 +88,12 @@ const Landing = () => {
     const load = async () => {
       try {
         const [venueList, eventList] = await Promise.all([
-          venueAPI.list({ limit: 6 }).catch(() => []),
+          venueAPI.list({ limit: 60 }).catch(() => []),
           eventAPI.publicList({ limit: 3 }).catch(() => []),
         ]);
-        setVenues(Array.isArray(venueList) ? venueList.slice(0, 6) : []);
+        const all = Array.isArray(venueList) ? venueList : [];
+        setVenueCount(all.length);
+        setVenues(fullRows(all));
         setEvents(Array.isArray(eventList) ? eventList.slice(0, 3) : []);
       } finally {
         setLoading(false);
@@ -78,15 +102,23 @@ const Landing = () => {
     load();
   }, []);
 
+  const stats = [
+    { value: venueCount ? `${venueCount}` : "—", label: "Venues to book" },
+    { value: "5+", label: "Sports covered" },
+    { value: "4", label: "Ways to pay" },
+    { value: "24/7", label: "Slots available" },
+  ];
+
   return (
     <div className="landing">
+      {/* ---------- Hero ---------- */}
       <section className="landing-hero">
         <div className="container landing-hero-inner">
           <div className="landing-hero-copy">
             <span className="landing-pill">Sports venue booking, simplified</span>
             <h1>
-              Find a ground. Book your slot. <br />
-              <span>Play today.</span>
+              Find a ground. Book your slot.
+              <span> Play today.</span>
             </h1>
             <p>
               PlayConnect connects players with football grounds, cricket nets,
@@ -98,13 +130,9 @@ const Landing = () => {
                 Browse venues <FiArrowRight />
               </Link>
               <Link to="/register" className="btn btn-outline btn-lg">
-                Create an account
+                Create free account
               </Link>
             </div>
-            <p className="landing-hero-note">
-              Managing a venue? Sign up as a venue manager and start taking
-              bookings the same day.
-            </p>
           </div>
 
           <div className="landing-hero-art" aria-hidden="true">
@@ -134,78 +162,174 @@ const Landing = () => {
             </div>
           </div>
         </div>
+
+        <div className="container">
+          <dl className="landing-stats">
+            {stats.map((s) => (
+              <div className="landing-stat" key={s.label}>
+                <dt>{s.value}</dt>
+                <dd>{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
-      <section className="container landing-section">
-        <div className="section-title">
-          <h2>Built for players</h2>
+      {/* ---------- How it works ---------- */}
+      <section className="landing-band">
+        <div className="container">
+          <div className="landing-head">
+            <span className="landing-eyebrow">Simple &amp; fast</span>
+            <h2>
+              Book your venues / courts in
+              <span> 3 easy steps</span>
+            </h2>
+            <p>
+              No phone calls, no hassle — discover venues, pick your slot, and
+              hit the field.
+            </p>
+          </div>
+
+          <ol className="landing-steps">
+            {STEPS.map((step, i) => (
+              <li className="landing-step" key={step.title}>
+                <span className="landing-step-num">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="landing-step-icon">{step.icon}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <div className="grid grid-auto">
-          {PLAYER_FEATURES.map((f) => (
-            <div className="landing-feature card card-pad" key={f.title}>
-              <span className="landing-feature-icon">{f.icon}</span>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
+      </section>
+
+      {/* ---------- Popular venues ---------- */}
+      <section className="landing-band landing-band-alt">
+        <div className="container">
+          <div className="landing-head landing-head-row">
+            <div>
+              <span className="landing-eyebrow">Near you</span>
+              <h2>Popular venues</h2>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="container landing-section">
-        <div className="section-title">
-          <h2>Popular venues</h2>
-          <Link to="/venues">See all venues →</Link>
-        </div>
-        {loading ? (
-          <Loader label="Loading venues..." />
-        ) : venues.length ? (
-          <div className="grid grid-auto">
-            {venues.map((venue) => (
-              <VenueCard key={venue._id} venue={venue} />
-            ))}
+            <Link to="/venues" className="btn btn-outline">
+              See all venues <FiArrowRight />
+            </Link>
           </div>
-        ) : (
-          <p className="muted">No venues have been listed yet.</p>
-        )}
+
+          {loading ? (
+            <Loader label="Loading venues..." />
+          ) : venues.length ? (
+            <div className="grid landing-grid-3">
+              {venues.map((venue) => (
+                <VenueCard key={venue._id} venue={venue} />
+              ))}
+            </div>
+          ) : (
+            <p className="muted">No venues have been listed yet.</p>
+          )}
+        </div>
       </section>
 
+      {/* ---------- Events ---------- */}
       {events.length > 0 && (
-        <section className="container landing-section">
-          <div className="section-title">
-            <h2>Upcoming events</h2>
-            <Link to="/events">All events →</Link>
-          </div>
-          <div className="grid grid-auto">
-            {events.map((event) => (
-              <EventCard key={event._id} event={event} />
-            ))}
+        <section className="landing-band">
+          <div className="container">
+            <div className="landing-head landing-head-row">
+              <div>
+                <span className="landing-eyebrow">Compete</span>
+                <h2>Upcoming events</h2>
+              </div>
+              <Link to="/events" className="btn btn-outline">
+                All events <FiArrowRight />
+              </Link>
+            </div>
+            <div className="grid landing-grid-3">
+              {events.map((event) => (
+                <EventCard key={event._id} event={event} />
+              ))}
+            </div>
           </div>
         </section>
       )}
 
-      <section className="container landing-section">
-        <div className="landing-manager card">
-          <div className="landing-manager-copy">
-            <span className="landing-pill">For venue managers</span>
-            <h2>Everything you need to run a sports facility</h2>
+      {/* ---------- Two audiences ---------- */}
+      <section className="landing-band landing-band-alt">
+        <div className="container">
+          <div className="landing-head">
+            <span className="landing-eyebrow">One platform</span>
+            <h2>
+              Built for players
+              <span> and venue managers</span>
+            </h2>
             <p>
-              List your grounds, define courts and hourly pricing, then manage
-              every reservation from request to payment verification.
+              Whether you are looking for a game this evening or running a
+              facility full time, everything happens in one place.
             </p>
-            <Link to="/register" className="btn btn-role">
-              List your venue
-            </Link>
           </div>
-          <div className="landing-manager-features">
-            {MANAGER_FEATURES.map((f) => (
-              <div className="landing-manager-feature" key={f.title}>
-                <span>{f.icon}</span>
-                <div>
-                  <strong>{f.title}</strong>
-                  <p>{f.text}</p>
-                </div>
-              </div>
-            ))}
+
+          <div className="landing-panels">
+            <div className="landing-panel card">
+              <span className="landing-panel-tag">For players</span>
+              <h3>Get on the field faster</h3>
+              <ul>
+                {PLAYER_FEATURES.map((f) => (
+                  <li key={f.title}>
+                    <span>{f.icon}</span>
+                    <div>
+                      <strong>{f.title}</strong>
+                      <p>{f.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/venues" className="btn btn-role btn-block">
+                Find a ground
+              </Link>
+            </div>
+
+            <div className="landing-panel card">
+              <span className="landing-panel-tag">For venue managers</span>
+              <h3>Run your facility end to end</h3>
+              <ul>
+                {MANAGER_FEATURES.map((f) => (
+                  <li key={f.title}>
+                    <span>{f.icon}</span>
+                    <div>
+                      <strong>{f.title}</strong>
+                      <p>{f.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/register" className="btn btn-outline btn-block">
+                List your venue
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Closing CTA ---------- */}
+      <section className="landing-cta">
+        <div className="container">
+          <div className="landing-cta-inner">
+            <div>
+              <h2>Ready to play this weekend?</h2>
+              <p>
+                Create an account in under a minute and book your first slot
+                today.
+              </p>
+            </div>
+            <div className="landing-cta-actions">
+              <Link to="/register" className="btn btn-role btn-lg">
+                Get started <FiArrowRight />
+              </Link>
+              <Link to="/venues" className="btn btn-outline btn-lg">
+                Explore venues
+              </Link>
+            </div>
           </div>
         </div>
       </section>
